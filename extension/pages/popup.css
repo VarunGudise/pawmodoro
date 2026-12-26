@@ -1,0 +1,23 @@
+body { width: 340px; padding: 14px 16px 8px; display: grid; gap: 10px; }
+.center { text-align: center; overflow-wrap: anywhere; }
+.small { font-size: 13px; }
+.sr { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+.wide { width: 100%; }
+form, section { display: grid; gap: 10px; }
+.row { display: flex; gap: 8px; align-items: center; justify-content: center; }
+.spread { justify-content: space-between; }
+#minutes { width: 74px; flex: none; }
+#roomCode { text-transform: uppercase; }
+.level { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; }
+progress { flex: 1; height: 10px; appearance: none; border: 2px solid var(--ink); border-radius: 8px; overflow: hidden; }
+progress::-webkit-progress-bar { background: var(--ink); }
+progress::-webkit-progress-value { background: var(--gold); border-radius: 8px; }
+.time { font-size: 52px; line-height: 1; font-weight: 800; text-align: center; font-variant-numeric: tabular-nums; }
+.time.break { color: var(--teal); }
+.result { border-radius: 12px; background: var(--card); padding: 10px 12px; text-align: center; }
+#room { padding: 10px 12px; }
+#code { padding: 1px 8px; letter-spacing: 2px; background: var(--ink); color: var(--gold); }
+#members { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+#members li { display: flex; justify-content: space-between; gap: 8px; }
+#members .offline { opacity: 0.55; }
+nav { display: flex; justify-content: space-between; border-top: 1px solid var(--edge); padding-top: 6px; }

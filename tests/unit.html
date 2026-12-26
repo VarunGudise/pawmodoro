@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Pawmodoro logic tests</title>
+<!-- Runs the same test files as `npm test`, for computers without Node. -->
+<script type="importmap">
+  { "imports": { "node:test": "./shims/test.js", "node:assert/strict": "./shims/assert.js" } }
+</script>
+<pre id="log"></pre>
+<script type="module">
+  import { results } from "node:test";
+  for (const name of ["session", "rules", "pet"]) await import(`./unit/${name}.test.js`);
+  const lines = results.map((r) => `${r.error ? "FAIL" : "ok"}   ${r.name}${r.error ? `\n     ${r.error}` : ""}`);
+  document.getElementById("log").textContent = lines.join("\n");
+  window.summary = { total: results.length, failed: results.filter((r) => r.error) };
+</script>

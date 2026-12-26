@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Pawmodoro settings</title>
+    <link rel="stylesheet" href="common.css" />
+    <style>
+      .grid { display: grid; gap: 12px; }
+      .lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+      textarea { min-height: 170px; resize: vertical; }
+      label small { display: block; font-weight: 400; color: var(--soft); }
+      .check { display: flex; gap: 10px; align-items: start; }
+      .check input { width: 20px; height: 20px; flex: none; margin-top: 2px; accent-color: var(--gold); }
+      #looks { display: flex; flex-wrap: wrap; gap: 10px; }
+      #looks button { padding: 8px 10px; font-size: 13px; }
+      #looks button[aria-pressed="true"] { border-color: var(--gold); }
+      .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <h1>Pet and settings</h1>
+      <section class="card grid">
+        <h2>Your pet</h2>
+        <div id="looks"></div>
+        <label>Pet name <input id="petName" maxlength="20" /></label>
+        <label>Your name in friend rooms
+          <small>Friends see this, your pet's level and whether you're focusing. They never see your goal or sites.</small>
+          <input id="displayName" maxlength="20" placeholder="Leave empty to use your pet's name" />
+        </label>
+      </section>
+      <section class="card grid">
+        <h2>Sites</h2>
+        <p class="soft">One site per line. If a site is on two lists, "always allow" wins.</p>
+        <div class="lists">
+          <label>Always allow <textarea id="allow" spellcheck="false"></textarea></label>
+          <label>Always block <textarea id="block" spellcheck="false"></textarea></label>
+          <label>Depends on the page <textarea id="depends" spellcheck="false"></textarea></label>
+        </div>
+        <p class="soft">"Depends" sites are blocked unless smart checks are on.</p>
+      </section>
+      <section class="card grid">
+        <h2>Online features</h2>
+        <label class="check"><input id="smartChecks" type="checkbox" />
+          <span>Smart checks
+            <small>During a session, sends your goal plus the site name and title of pages not on your lists to the Pawmodoro server, where an AI service decides if they fit. Private windows and common email and bank sites are skipped; add any others to "always allow". Page contents and full addresses are never sent.</small>
+          </span>
+        </label>
+        <label class="check"><input id="shareReports" type="checkbox" />
+          <span>Weekly report
+            <small>Saves session times, blocked site names and the hour of each block on the server. Your goals are not saved.</small>
+          </span>
+        </label>
+        <label>Server address <input id="serverUrl" spellcheck="false" /></label>
+        <div class="row"><button id="deleteData" type="button">Delete my data from the server</button></div>
+      </section>
+      <div class="row"><button id="save" class="main">Save settings</button><p id="message" role="status"></p></div>
+    </main>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

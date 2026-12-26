@@ -1,0 +1,21 @@
+# Render reads this file to create the server and its database. See docs/DEPLOY.md.
+services:
+  - type: web
+    name: pawmodoro-api
+    runtime: docker
+    plan: free
+    rootDir: server
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: pawmodoro-db
+          property: connectionString
+      - key: CHECKER
+        value: claude
+      - key: ANTHROPIC_API_KEY
+        sync: false # Render asks for it, so it never appears in the code
+
+databases:
+  - name: pawmodoro-db
+    plan: free

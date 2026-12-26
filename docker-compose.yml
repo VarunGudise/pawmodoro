@@ -1,0 +1,23 @@
+# Runs the server with a real Postgres database: docker compose up --build
+services:
+  api:
+    build: ./server
+    ports: ["8000:8000"]
+    environment:
+      DATABASE_URL: postgresql://pawmodoro:local-only@db:5432/pawmodoro
+      CHECKER: ${CHECKER:-keyword}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    depends_on:
+      db: { condition: service_healthy }
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: pawmodoro
+      POSTGRES_PASSWORD: local-only
+    volumes: ["data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pawmodoro"]
+      interval: 2s
+      retries: 20
+volumes:
+  data:

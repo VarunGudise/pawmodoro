@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Pawmodoro</title>
+    <link rel="stylesheet" href="common.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div id="pet"></div>
+    <p id="petLine" class="soft center"></p>
+    <div class="level">
+      <span id="level"></span>
+      <progress id="xp" max="1" aria-label="Progress to next level"></progress>
+      <span id="energy"></span>
+    </div>
+
+    <form id="idle" hidden>
+      <p id="result" class="result" hidden></p>
+      <label for="goal">What are you working on?</label>
+      <input id="goal" maxlength="200" placeholder="Study for my biology test" autocomplete="off" />
+      <div class="row">
+        <label for="minutes">Minutes</label>
+        <input id="minutes" type="number" min="1" max="180" value="25" />
+        <label for="roomMode" class="sr">Friends</label>
+        <select id="roomMode">
+          <option value="">Just me</option>
+          <option value="new">Start a friend room</option>
+          <option value="join">Join a room</option>
+        </select>
+      </div>
+      <input id="roomCode" maxlength="6" placeholder="Room code" aria-label="Room code" hidden />
+      <button class="main wide">Start focusing</button>
+    </form>
+
+    <section id="active" hidden>
+      <p id="time" class="time" role="timer"></p>
+      <p id="goalText" class="center"></p>
+      <div class="row">
+        <button id="breakButton" type="button"></button>
+        <button id="quit" type="button" class="plain">Give up</button>
+      </div>
+      <p id="breakHint" class="soft center small"></p>
+    </section>
+
+    <section id="room" class="card" hidden>
+      <div class="row spread">
+        <h2>Room <button id="code" type="button" title="Copy the code"></button></h2>
+        <button id="leave" type="button" class="plain">Leave</button>
+      </div>
+      <ul id="members"></ul>
+      <p id="roomNote" class="soft small"></p>
+    </section>
+
+    <p id="error" class="error center" role="alert"></p>
+    <nav>
+      <button id="report" type="button" class="plain">Report</button>
+      <button id="settings" type="button" class="plain">Pet and settings</button>
+    </nav>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

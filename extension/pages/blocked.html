@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Back to your goal</title>
+    <link rel="stylesheet" href="common.css" />
+    <style>
+      main { min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 24px; text-align: center; }
+      #goal { max-width: 620px; overflow-wrap: anywhere; }
+      #time { font-size: 40px; font-weight: 800; color: var(--gold); font-variant-numeric: tabular-nums; }
+      #why { max-width: 480px; overflow-wrap: anywhere; }
+      .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div id="pet"></div>
+      <h1 id="goal"></h1>
+      <p id="time" role="timer"></p>
+      <p id="why" class="soft"></p>
+      <div class="row">
+        <button id="close" class="main">Close this tab</button>
+        <button id="break"></button>
+        <button id="open"></button>
+      </div>
+      <p id="error" class="error" role="alert"></p>
+    </main>
+    <script type="module" src="blocked.js"></script>
+  </body>
+</html>

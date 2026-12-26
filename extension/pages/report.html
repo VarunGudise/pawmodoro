@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Pawmodoro report</title>
+    <link rel="stylesheet" href="common.css" />
+    <link rel="stylesheet" href="report.css" />
+  </head>
+  <body>
+    <main class="page">
+      <h1>Your last 7 days</h1>
+      <p id="insight" class="card"></p>
+      <div id="report" hidden>
+        <section class="tiles">
+          <div class="card"><strong id="minutes"></strong><span class="soft">focused minutes</span></div>
+          <div class="card"><strong id="sessions"></strong><span class="soft">sessions</span></div>
+          <div class="card"><strong id="completed"></strong><span class="soft">finished</span></div>
+        </section>
+        <section class="card"><h2>Focused minutes per day</h2><div id="daily"></div></section>
+        <section class="card"><h2>Blocked pages by hour of day</h2><div id="hourly"></div></section>
+        <section class="card"><h2>Most blocked sites</h2><div id="sites"></div></section>
+      </div>
+      <button id="settings" type="button">Open settings</button>
+    </main>
+    <script type="module" src="report.js"></script>
+  </body>
+</html>
