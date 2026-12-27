@@ -13,7 +13,7 @@ A Chrome extension that blocks pages based on **what you're trying to do**, not 
 - **Friend rooms:** see each other's status live and earn a bonus if everyone finishes
 - **Weekly report:** when you get distracted, and by what
 
-**Built with:** JavaScript (Manifest V3), Python, FastAPI, SQLAlchemy, PostgreSQL, WebSockets, Claude API, Docker, GitHub Actions
+**Built with:** JavaScript (Manifest V3), Python, FastAPI, SQLAlchemy, PostgreSQL, WebSockets, Docker, GitHub Actions
 
 ## Try it
 
